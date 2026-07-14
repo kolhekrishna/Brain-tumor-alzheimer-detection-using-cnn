@@ -1,0 +1,348 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+    
+    <!-- jQuery library -->
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.1.min.js"></script>
+    
+    <!-- Latest compiled JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+
+    <title>NeuralDiagnostics AI - Brain Tumor & Alzheimer Detection</title>
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/png" href="{% static 'favicon.png' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --primary: #3b82f6;
+        --primary-glow: rgba(59, 130, 246, 0.4);
+        --secondary: #8b5cf6;
+        --secondary-glow: rgba(139, 92, 246, 0.4);
+        --bg-dark: #0a0f1d;
+        --panel-bg: rgba(15, 23, 42, 0.65);
+        --text-light: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-color: rgba(255, 255, 255, 0.08);
+      }
+
+      * {
+          font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+          box-sizing: border-box;
+      }
+
+      body {
+          background-color: var(--bg-dark);
+          background-image: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 40%),
+                            radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                            url('/media/img/images/new_bg.png');
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          color: var(--text-light);
+          min-height: 100vh;
+          overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+          width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+          background: rgba(10, 15, 29, 0.5);
+      }
+      ::-webkit-scrollbar-thumb {
+          background: rgba(59, 130, 246, 0.3);
+          border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+          background: rgba(59, 130, 246, 0.6);
+      }
+
+      /* Modern Glassmorphism Navbar */
+      .navbar.navbar-default {
+          background: rgba(10, 15, 29, 0.7) !important;
+          backdrop-filter: blur(20px) saturate(180%);
+          -webkit-backdrop-filter: blur(20px) saturate(180%);
+          border: none !important;
+          border-bottom: 1px solid var(--border-color) !important;
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+          border-radius: 0;
+          margin-bottom: 30px;
+          padding: 10px 0;
+          transition: all 0.3s ease;
+      }
+
+      .navbar-brand-custom {
+          font-weight: 800;
+          font-size: 20px;
+          letter-spacing: -0.5px;
+          background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          display: inline-block;
+          padding: 15px 0;
+          text-decoration: none !important;
+      }
+
+      .navbar-brand-custom:hover {
+          opacity: 0.9;
+      }
+
+      .navbar-default .navbar-nav > li > a {
+          color: var(--text-muted) !important;
+          font-weight: 600;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          letter-spacing: 0.3px;
+          font-size: 14px !important;
+          border-radius: 12px;
+          margin: 5px 8px;
+          padding: 10px 18px !important;
+      }
+
+      .navbar-default .navbar-nav > li > a:hover, 
+      .navbar-default .navbar-nav > li > a:focus,
+      .navbar-default .navbar-nav > li.active > a {
+          color: var(--text-light) !important;
+          background: rgba(59, 130, 246, 0.15) !important;
+          box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+      }
+
+      /* Buttons Premium Styling */
+      .btn {
+          border-radius: 12px !important;
+          font-weight: 700 !important;
+          padding: 12px 28px !important;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+          border: none !important;
+          letter-spacing: 0.5px;
+          font-size: 14px;
+      }
+
+      .btn-success {
+          background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+          color: white !important;
+          box-shadow: 0 4px 20px var(--primary-glow) !important;
+      }
+
+      .btn-success:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px var(--secondary-glow) !important;
+          filter: brightness(1.1);
+      }
+
+      .btn-default {
+          background: rgba(255, 255, 255, 0.05) !important;
+          border: 1px solid var(--border-color) !important;
+          color: var(--text-light) !important;
+          backdrop-filter: blur(10px);
+      }
+
+      .btn-default:hover, .btn-default:focus {
+          background: rgba(255, 255, 255, 0.12) !important;
+          color: white !important;
+          border-color: rgba(255, 255, 255, 0.25) !important;
+          box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05) !important;
+          transform: translateY(-2px);
+      }
+
+      /* Dropdown Menu Glass Styling */
+      .dropdown-menu {
+          background: rgba(15, 23, 42, 0.9) !important;
+          backdrop-filter: blur(20px);
+          border: 1px solid var(--border-color) !important;
+          border-radius: 16px !important;
+          box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+          padding: 10px !important;
+          margin-top: 8px !important;
+          overflow: hidden;
+      }
+
+      .dropdown-menu > li > a {
+          color: var(--text-muted) !important;
+          padding: 12px 20px !important;
+          transition: all 0.2s ease !important;
+          font-weight: 600;
+          border-radius: 10px;
+      }
+
+      .dropdown-menu > li > a:hover {
+          background: rgba(59, 130, 246, 0.12) !important;
+          color: #60a5fa !important;
+          padding-left: 24px !important;
+      }
+
+      /* Form inputs */
+      .form-control {
+          background: rgba(255, 255, 255, 0.03) !important;
+          border: 1px solid var(--border-color) !important;
+          color: white !important;
+          border-radius: 12px !important;
+          padding: 14px 18px !important;
+          height: auto !important;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+          box-shadow: none !important;
+      }
+
+      .form-control:focus {
+          background: rgba(255, 255, 255, 0.07) !important;
+          border-color: var(--primary) !important;
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+      }
+
+      /* Glassmorphic Panels/Cards */
+      .panel, .card-custom {
+          background: var(--panel-bg) !important;
+          backdrop-filter: blur(20px);
+          border: 1px solid var(--border-color) !important;
+          border-radius: 20px !important;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+          color: white;
+          padding: 24px;
+          margin-bottom: 25px;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .panel-heading, .panel-default > .panel-heading {
+          background: rgba(255, 255, 255, 0.02) !important;
+          border-bottom: 1px solid var(--border-color) !important;
+          color: var(--text-light) !important;
+          font-weight: 700;
+          font-size: 18px;
+          border-radius: 20px 20px 0 0 !important;
+          padding: 18px 24px !important;
+      }
+      
+      h1, h2, h3, h4, h5, label, th {
+          color: var(--text-light);
+          font-weight: 700;
+      }
+
+      /* Alert Dialog styling */
+      .alert {
+          background: rgba(15, 23, 42, 0.8) !important;
+          backdrop-filter: blur(15px);
+          border: 1px solid var(--border-color) !important;
+          border-radius: 12px !important;
+          color: white !important;
+      }
+
+      /* Footer Styling */
+      .footer {
+          border-top: 1px solid var(--border-color);
+          background: rgba(10, 15, 29, 0.4);
+          backdrop-filter: blur(10px);
+          padding: 30px 0;
+          margin-top: 60px;
+          text-align: center;
+          color: var(--text-muted);
+          font-size: 14px;
+      }
+
+      .footer a {
+          color: var(--primary);
+          text-decoration: none;
+          font-weight: 600;
+      }
+
+      .footer a:hover {
+          text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+
+<nav class="navbar navbar-default">
+  <div class="container">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false" style="border: none; background: transparent;">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar" style="background-color: var(--text-light);"></span>
+        <span class="icon-bar" style="background-color: var(--text-light);"></span>
+        <span class="icon-bar" style="background-color: var(--text-light);"></span>
+      </button>
+      {% if request.session.login != 'Yes' %}
+        <a class="navbar-brand-custom" href="/">NeuralDiagnostics AI</a>
+      {% else %}
+        <a class="navbar-brand-custom" href="/">NeuralDiagnostics AI</a>
+      {% endif %}
+    </div>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav navbar-left" style="margin-left: 20px;">
+      {% if request.session.type_id == 'User' %}
+          <li><a href="{% url 'User_Chat'%}">Consultation Chat</a></li>
+          <li><a href="{% url 'MyDetails'%}">My Subscription</a></li>
+          <li><a href="{% url 'User_CP'%}">Change Password</a></li>
+
+      {% elif request.session.type_id == 'Stylish' %}
+          <li><a href="{% url 'ViewUsers'%}">View Patients</a></li>
+          <li><a href="{% url 'Stylish_Chat'%}">Consultation Chat</a></li>
+          <li><a href="{% url 'ChangePassword'%}">Change Password</a></li>
+
+      {% elif request.session.type_id == 'Admin' %}
+          <li><a href="{% url 'AcceptStylish'%}">Patient Diagnostic Requests</a></li>
+      {% endif %}
+      </ul>
+
+      {% if request.session.login == 'Yes' %}
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+          <a class="btn btn-success" style="margin-top: 10px; padding: 8px 20px !important; color: white !important;" href="{% url 'logout'%}">Logout</a>
+        </li>
+      </ul>
+      {% else %}
+      <ul class="nav navbar-nav navbar-right">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle btn-default" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" style="margin-top: 10px; margin-right: 10px;">
+            <span class="glyphicon glyphicon-user"></span> &nbsp;Login <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="{% url 'Admin_login'%}">System Administrator</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle btn-success" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" style="margin-top: 10px; color: white !important;">
+            <span class="glyphicon glyphicon-search"></span> &nbsp;Start Diagnostic <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="{% url 'StylishRegister'%}">Scan Brain Tumor</a></li>
+            <li><a href="{% url 'StylishRegister_blue'%}">Scan Alzheimer's Disease</a></li>
+          </ul>
+        </li>
+      </ul>
+      {% endif %}
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container -->
+</nav>
+
+<div class="container" style="min-height: 70vh;">
+  {% block content%}
+  {% endblock%}
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 NeuralDiagnostics AI. Powered by Deep Learning for Advanced Clinical Imaging.</p>
+    <p>For research and demonstration purposes only.</p>
+  </div>
+</footer>
+
+  </body>
+</html>

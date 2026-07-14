@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+    {% endfor %}
+{% endif %}
+
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 60px 0 40px 0;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #fff 30%, #93c5fd 70%, #c084fc 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: var(--text-muted);
+        max-width: 700px;
+        margin: 0 auto 40px auto;
+        line-height: 1.6;
+        font-weight: 400;
+    }
+
+    .diagnostic-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .feature-card {
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 40px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 380px;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+    }
+
+    .feature-card:hover::before {
+        opacity: 1;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(59, 130, 246, 0.3);
+        box-shadow: 0 20px 40px rgba(10, 15, 29, 0.5), 0 0 30px rgba(59, 130, 246, 0.15);
+    }
+
+    .icon-container {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        color: var(--primary);
+        font-size: 28px;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .icon-container {
+        background: var(--primary);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .feature-card:nth-child(2):hover .icon-container {
+        background: var(--secondary);
+        box-shadow: 0 8px 20px var(--secondary-glow);
+    }
+
+    .card-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: white;
+        position: relative;
+        z-index: 1;
+    }
+
+    .card-desc {
+        font-size: 15px;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+        flex-grow: 1;
+    }
+
+    .card-btn {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .glow-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 30px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        color: #60a5fa;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+
+    .system-stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 80px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-value {
+        font-size: 36px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+
+<div class="hero-section">
+    <span class="glow-badge">Artificial Intelligence Clinical Assistant</span>
+    <h1 class="hero-title">Advanced Imaging Analysis for Neurological Diagnostics</h1>
+    <p class="hero-subtitle">
+        Leverage state-of-the-art Deep Learning models to instantly analyze MRI scans and assist in clinical identification of brain tumors and cognitive conditions.
+    </p>
+</div>
+
+<div class="diagnostic-grid">
+    <!-- Brain Tumor Card -->
+    <div class="feature-card">
+        <div>
+            <div class="icon-container">
+                <!-- SVG Brain Icon -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                    <path d="M12 6v12"/>
+                    <path d="M8 10h8"/>
+                    <path d="M9.5 14h5"/>
+                </svg>
+            </div>
+            <h3 class="card-title">Brain Tumor Classifier</h3>
+            <p class="card-desc">
+                Instantly scan T1-weighted MRI images under gadolinium injection to categorize and identify Gliomas, Meningiomas, Pituitary Tumors, or healthy scans.
+            </p>
+        </div>
+        <div class="card-btn">
+            <a href="{% url 'StylishRegister' %}" class="btn btn-success">Scan Brain Tumor</a>
+        </div>
+    </div>
+
+    <!-- Alzheimer's Card -->
+    <div class="feature-card">
+        <div>
+            <div class="icon-container" style="color: var(--secondary);">
+                <!-- SVG Neural/Mind Icon -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a10 10 0 0 0-10 10c0 5.52 4.48 10 10 10s10-4.48 10-10A10 10 0 0 0 12 2zm0 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+                    <path d="M12 12h.01"/>
+                </svg>
+            </div>
+            <h3 class="card-title">Alzheimer's Detection</h3>
+            <p class="card-desc">
+                Analyze cognitive deterioration from MRI scans to detect different progressive stages of Alzheimer's disease: Mild Demented, Moderate, Very Mild, or Non-Demented.
+            </p>
+        </div>
+        <div class="card-btn">
+            <a href="{% url 'StylishRegister_blue' %}" class="btn btn-default" style="border: 1px solid var(--secondary) !important; color: white !important;">Scan Alzheimer's</a>
+        </div>
+    </div>
+</div>
+
+<div class="system-stats">
+    <div class="stat-item">
+        <div class="stat-value">95%</div>
+        <div class="stat-label">Model Accuracy</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-value">&lt; 2s</div>
+        <div class="stat-label">Analysis Speed</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-value">EfficientNet</div>
+        <div class="stat-label">Backbone Network</div>
+    </div>
+</div>
+
+{% endblock %}

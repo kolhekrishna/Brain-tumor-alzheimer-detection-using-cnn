@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+    {% endfor %}
+{% endif %}
+
+<style>
+    .register-card {
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        margin-top: 20px;
+        margin-bottom: 40px;
+    }
+
+    .register-title {
+        font-size: 32px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff 30%, #93c5fd 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .register-subtitle {
+        color: var(--text-muted);
+        text-align: center;
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    .section-header {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-header span {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--primary);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .form-group {
+        margin-bottom: 20px !important;
+    }
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Modern Styled File Upload inputs */
+    .file-input-wrapper {
+        position: relative;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px dashed var(--border-color);
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .file-input-wrapper:hover {
+        background: rgba(59, 130, 246, 0.05);
+        border-color: var(--primary);
+    }
+
+    .file-input-wrapper input[type="file"] {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .file-input-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .file-input-label svg {
+        color: var(--primary);
+        opacity: 0.8;
+    }
+
+    .submit-container {
+        margin-top: 40px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 30px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        display: block;
+        padding: 15px 30px !important;
+        font-size: 16px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-10 col-md-offset-1">
+        <div class="register-card">
+            <h2 class="register-title">Brain Tumor Diagnostic Scanning</h2>
+            <p class="register-subtitle">Submit patient details and brain MRI scan for automated AI classification</p>
+
+            <form class="form-horizontal" action="/StylishRegister/" enctype="multipart/form-data" method="POST" id="form1" autocomplete="off"> 
+                
+
+                <!-- Section 1: Patient Profile -->
+                <div class="section-header">
+                    <span>1</span> Patient Information
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="name">Patient Full Name</label>
+                        <input type="text" name="name" id="name" placeholder="Enter patient name" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label for="contact">Patient Age</label>
+                        <input type="number" name="contact" id="contact" placeholder="Enter age" class="form-control" min="1" max="120">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 form-group">
+                        <label for="Address">Occupation</label>
+                        <input type="text" id="Address" name="Address" placeholder="Patient's occupation" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label for="Speciality">Reason for Scan</label>
+                        <input type="text" name="Speciality" id="Speciality" placeholder="e.g., headache, vision loss, routine checkup" class="form-control" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Section 2: Account and Verification -->
+                <div class="section-header">
+                    <span>2</span> Access Credentials & Organization
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 form-group">
+                        <label for="emailid">Referring Institute</label>
+                        <input type="text" name="emailid" id="emailid" placeholder="Hospital or lab name" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label for="Username">Access Username</label>
+                        <input type="text" name="Username" id="Username" placeholder="Create username" class="form-control" autocomplete="off">
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label for="Password">Access Password</label>
+                        <input type="password" name="Password" id="Password" placeholder="Create password" class="form-control" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <!-- Section 3: Diagnostic Scans & Documentation -->
+                <div class="section-header">
+                    <span>3</span> Clinical Scans & Documentation
+                </div>
+
+                <div class="row">
+                    <!-- Scan Image -->
+                    <div class="col-md-4 form-group">
+                        <label>MRI Scan Image (T1 Gadolinium)</label>
+                        <div class="file-input-wrapper" id="wrapper-Image1">
+                            <input type="file" name="Image1" id="Image1" onchange="updateFileLabel('Image1')">
+                            <div class="file-input-label" id="label-Image1">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                <span>Choose MRI File</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Photo -->
+                    <div class="col-md-4 form-group">
+                        <label>Patient Photo</label>
+                        <div class="file-input-wrapper" id="wrapper-Image2">
+                            <input type="file" name="Image2" id="Image2" onchange="updateFileLabel('Image2')">
+                            <div class="file-input-label" id="label-Image2">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                                <span>Choose Patient Photo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guardian Photo -->
+                    <div class="col-md-4 form-group">
+                        <label>Guardian Photo</label>
+                        <div class="file-input-wrapper" id="wrapper-Image3">
+                            <input type="file" name="Image3" id="Image3" onchange="updateFileLabel('Image3')">
+                            <div class="file-input-label" id="label-Image3">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <span>Choose Guardian Photo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top: 15px;">
+                    <!-- ID Photo -->
+                    <div class="col-md-6 form-group">
+                        <label>Patient ID Photo (e.g., National ID / Passport)</label>
+                        <div class="file-input-wrapper" id="wrapper-Image4">
+                            <input type="file" name="Image4" id="Image4" onchange="updateFileLabel('Image4')">
+                            <div class="file-input-label" id="label-Image4">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+                                <span>Choose ID Card File</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- License Photo -->
+                    <div class="col-md-6 form-group">
+                        <label>Medical Reference / License Document</label>
+                        <div class="file-input-wrapper" id="wrapper-Image5">
+                            <input type="file" name="Image5" id="Image5" onchange="updateFileLabel('Image5')">
+                            <div class="file-input-label" id="label-Image5">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                                <span>Choose License/Reference File</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-container">
+                    <input type="button" class="btn btn-success submit-btn" value="Submit for Diagnostic" onclick="check()">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function updateFileLabel(inputId) {
+        var input = document.getElementById(inputId);
+        var label = document.getElementById('label-' + inputId);
+        var wrapper = document.getElementById('wrapper-' + inputId);
+        
+        if (input.files && input.files.length > 0) {
+            var filename = input.files[0].name;
+            if (filename.length > 25) {
+                filename = filename.substring(0, 22) + '...';
+            }
+            label.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span style="color: #10b981; font-weight: 600;">' + filename + '</span>';
+            wrapper.style.borderColor = '#10b981';
+            wrapper.style.background = 'rgba(16, 185, 129, 0.03)';
+        }
+    }
+
+    function check() { 
+        var requiredFields = [
+            { id: 'name', name: 'Patient Name' },
+            { id: 'contact', name: 'Patient Age' },
+            { id: 'emailid', name: 'Referring Institute' },
+            { id: 'Username', name: 'Access Username' },
+            { id: 'Password', name: 'Access Password' },
+            { id: 'Address', name: 'Occupation' },
+            { id: 'Speciality', name: 'Reason for Scan' },
+            { id: 'Image1', name: 'MRI Scan Image' },
+            { id: 'Image2', name: 'Patient Photo' },
+            { id: 'Image3', name: 'Guardian Photo' },
+            { id: 'Image4', name: 'ID Photo' },
+            { id: 'Image5', name: 'License/Reference Document' }
+        ];
+
+        for (var i = 0; i < requiredFields.length; i++) {
+            var field = requiredFields[i];
+            var el = document.getElementById(field.id);
+            if (!el || el.value.trim() === "") {
+                alert('Please enter or upload: ' + field.name);
+                if (el) el.focus();
+                return false;
+            }
+        }
+        document.getElementById('form1').submit();
+        return true;
+    }
+</script>
+
+{% endblock %}
