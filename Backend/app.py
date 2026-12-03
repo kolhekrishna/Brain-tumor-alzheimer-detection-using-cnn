@@ -5,9 +5,8 @@ import numpy as np
 import cv2
 import tensorflow as tf
 from tensorflow.keras.applications.efficientnet import preprocess_input
-from flask import Flask, render_template, request, redirect, url_for, session, flash, send_from_directory, jsonify
+from flask import Flask, render_template, request, redirect, url_for, session, flash, send_from_directory, jsonify, get_flashed_messages
 from flask_sqlalchemy import SQLAlchemy
-from flask import get_flashed_messages
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -103,10 +102,16 @@ class ChatDetails(db.Model):
     Sid = db.Column(db.String(100), nullable=False)
     Datetime = db.Column(db.DateTime, nullable=False)
 
+# Ensure SQLite tables and default admin exist when loaded via Gunicorn
+with app.app_context():
+    db.create_all()
+    if not AdminDetails.query.first():
+        db.session.add(AdminDetails(Username='admin', Password='admin123'))
+        db.session.commit()
+
 # Context processor for templates
 @app.context_processor
 def inject_compatibility():
-    from flask import request
     request.session = session
     
     flashed = get_flashed_messages(with_categories=True)
@@ -264,7 +269,7 @@ def StylishRegister():
         emailid = request.form['emailid']
         Username = request.form['Username']
         Password = request.form['Password']
-        Address = request.form['Address']
+        Address = request.form.get('Address', '')
         
         Image1 = request.files.get('Image1')
         Image2 = request.files.get('Image2')
@@ -272,7 +277,7 @@ def StylishRegister():
         Image4 = request.files.get('Image4')
         Image5 = request.files.get('Image5')
         
-        Speciality = request.form['Speciality']
+        Speciality = request.form.get('Speciality', '')
         
         if StylishDetails.query.filter_by(Username=Username).first():
             flash('Username taken', 'info')
@@ -290,8 +295,13 @@ def StylishRegister():
             img_full_path = os.path.join(app.config['MEDIA_FOLDER'], path1)
             img = cv2.imread(img_full_path)
             if img is None:
-                return "Image not found."
+                flash('Please upload a valid MRI image.', 'info')
+                return redirect(url_for('StylishRegister'))
             
+            if bt_model is None:
+                flash('Brain tumor model failed to load on server.', 'info')
+                return redirect(url_for('StylishRegister'))
+
             img = cv2.resize(img, (224, 224))
             img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
             
@@ -359,7 +369,7 @@ def StylishRegister_blue():
         emailid = request.form['emailid']
         Username = request.form['Username']
         Password = request.form['Password']
-        Address = request.form['Address']
+        Address = request.form.get('Address', '')
         
         Image1 = request.files.get('Image1')
         Image2 = request.files.get('Image2')
@@ -367,7 +377,7 @@ def StylishRegister_blue():
         Image4 = request.files.get('Image4')
         Image5 = request.files.get('Image5')
         
-        Speciality = request.form['Speciality']
+        Speciality = request.form.get('Speciality', '')
         
         if StylishDetails.query.filter_by(Username=Username).first():
             flash('Username taken', 'info')
@@ -384,6 +394,10 @@ def StylishRegister_blue():
             
             img_full_path = os.path.join(app.config['MEDIA_FOLDER'], path1)
             
+            if alz_model is None:
+                flash('Alzheimer model failed to load on server.', 'info')
+                return redirect(url_for('StylishRegister_blue'))
+
             confidence = None
             try:
                 img = cv2.imread(img_full_path)
@@ -451,7 +465,7 @@ def StylishRegister_green():
         emailidss = request.form['emailid']
         Usernamess = request.form['Username']
         Passwordss = request.form['Password']
-        Addressss = request.form['Address']
+        Addressss = request.form.get('Address', '')
         
         Image1ss = request.files.get('Image1')
         Image2ss = request.files.get('Image2')
@@ -459,7 +473,7 @@ def StylishRegister_green():
         Image4ss = request.files.get('Image4')
         Image5ss = request.files.get('Image5')
         
-        Specialityss = request.form['Speciality']
+        Specialityss = request.form.get('Speciality', '')
         
         if StylishDetails.query.filter_by(Username=Usernamess).first():
             flash('Username taken', 'info')
@@ -475,47 +489,13 @@ def StylishRegister_green():
             path5 = save_file(Image5ss)
             
             img_full_path = os.path.join(app.config['MEDIA_FOLDER'], path1)
-            
-            def nothing(x):
-                pass
-                
-            cv2.namedWindow("Tracking")
-            cv2.createTrackbar("LH", "Tracking", 16, 16, nothing)
-            cv2.createTrackbar("LS", "Tracking", 102, 102, nothing)
-            cv2.createTrackbar("LV", "Tracking", 0, 0, nothing)
-            cv2.createTrackbar("UH", "Tracking", 82, 82, nothing)
-            cv2.createTrackbar("US", "Tracking", 255, 255, nothing)
-            cv2.createTrackbar("UV", "Tracking", 241, 241, nothing)
-            
-            while True:
-                frame = cv2.imread(img_full_path)
-                if frame is None:
-                    break
+            frame = cv2.imread(img_full_path)
+            if frame is not None:
                 hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
-                
-                l_h = cv2.getTrackbarPos("LH", "Tracking")
-                l_s = cv2.getTrackbarPos("LS", "Tracking")
-                l_v = cv2.getTrackbarPos("LV", "Tracking")
-                
-                u_h = cv2.getTrackbarPos("UH", "Tracking")
-                u_s = cv2.getTrackbarPos("US", "Tracking")
-                u_v = cv2.getTrackbarPos("UV", "Tracking")
-                
-                l_b = np.array([l_h, l_s, l_v])
-                u_b = np.array([u_h, u_s, u_v])
-                
+                l_b = np.array([16, 102, 0])
+                u_b = np.array([82, 255, 241])
                 mask = cv2.inRange(hsv, l_b, u_b)
                 res = cv2.bitwise_and(frame, frame, mask=mask)
-                
-                cv2.imshow("frame", frame)
-                cv2.imshow("mask", mask)
-                cv2.imshow("res", res)
-                
-                key = cv2.waitKey(1)
-                if key == 27:
-                    break
-                    
-            cv2.destroyAllWindows()
             
             new_stylish = StylishDetails(
                 Name=namess,
@@ -836,4 +816,5 @@ def FillStylishChat():
     return jsonify({'respond': answer})
 
 if __name__ == '__main__':
-    app.run(port=8000, debug=True)
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host="0.0.0.0", port=port)
