@@ -3,4 +3,4 @@ Flask-SQLAlchemy
 gunicorn
 tensorflow-cpu
 numpy
-opencv-python-headlessython-headless==4.8.1.78
+opencv-python-headless
