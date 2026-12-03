@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+gunicorn
+tensorflow
+numpy
+opencv-python-headless
